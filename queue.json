@@ -1,0 +1,26 @@
+[
+ {
+  "date": "2026-12-22",
+  "slot": "evening",
+  "file": "videos/2026-12-22_suspenso_parte1.mp4",
+  "title": "La tienda que desapareció a las 3 AM (Parte 1)",
+  "trial": false,
+  "caption": "🔥 PARTE 1: La tienda que desapareció a las 3 AM\n\nUna historia ficticia inspirada en lo que le pasa a negocios reales. Mañana, la parte 2 👀\n\nSigue @minimocodigo para no perdértela.\n\n#historia #suspenso #programacion #paginaweb #tecnologia"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "night",
+  "file": "videos/2026-12-22_personajes_contrasena.mp4",
+  "title": "La cuenta de Beto",
+  "trial": true,
+  "caption": "🔐 Beto perdió su cuenta de juego por una sola contraseña (historia ficticia).\n\n¿Tú también usas la misma clave en todo? Cámbiala hoy y activa la verificación en dos pasos.\n\nSigue @minimocodigo para más tecnología.\n\n#ciberseguridad #gaming #contraseñas #tecnologia"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "noon",
+  "file": "videos/2026-12-23_explicativo_cables.mp4",
+  "title": "Internet bajo el mar",
+  "trial": false,
+  "caption": "🌊 ¿Sabías que casi todo internet entre continentes viaja por el fondo del mar?\n\nCables, centros de datos y barcos que a veces los cortan.\n\nSigue @minimocodigo para más datos de tecnología.\n\n#tecnologia #internet #datoscuriosos #programacion"
+ }
+]
