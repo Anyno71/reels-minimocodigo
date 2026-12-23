@@ -1,7 +1,10 @@
 import os, sys, json, datetime, urllib.request, urllib.error
 
 API = 'https://backend.composio.dev/api/v3.1'
-KEY = os.environ.get('COMPOSIO_API_KEY', '')
+KEY = os.environ.get('COMPOSIO_API_KEY', '').strip()
+if '=' in KEY:
+    KEY = KEY.split('=', 1)[1]
+KEY = KEY.strip().strip('"').strip("'")
 GH = os.environ.get('GITHUB_TOKEN', '')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'Anyno71/reels-minimocodigo')
 OWNER, NAME = REPO.split('/')
