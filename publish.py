@@ -24,7 +24,7 @@ def http(method, url, body=None, headers=None, timeout=60):
 
 
 def composio(slug, args, acct):
-    code, raw = http('POST', '%s/tools/execute/%s' % (API, slug), {'connected_account_id': acct, 'arguments': args, 'version': 'latest'}, {'x-api-key': KEY}, 300)
+    code, raw = http('POST', '%s/tools/execute/%s' % (API, slug), {'connected_account_id': acct, 'user_id': 'minimocodigo', 'entity_id': 'minimocodigo', 'arguments': args, 'version': 'latest'}, {'x-api-key': KEY}, 300)
     try:
         j = json.loads(raw)
     except Exception:
