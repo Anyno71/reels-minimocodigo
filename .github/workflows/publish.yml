@@ -1,0 +1,48 @@
+name: Publicar reels
+on:
+  schedule:
+    - cron: '0 18 * * *'
+    - cron: '30 2 * * *'
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'noon, evening o night'
+        required: false
+      date:
+        description: 'AAAA-MM-DD (hora de El Salvador)'
+        required: false
+      dry_run:
+        description: 'true = solo prueba, no publica'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publicar
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_SLOT: ${{ github.event.inputs.slot }}
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python publish.py
+      - name: Guardar registro
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add published.json
+          git diff --cached --quiet || (git commit -m "Registro de publicacion" && git pull --rebase && git push)
