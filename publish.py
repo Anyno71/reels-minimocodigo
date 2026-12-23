@@ -101,7 +101,18 @@ def main():
                 'share_to_feed': not trial, 'is_ai_generated': True}
         if trial:
             args['trial_params'] = {'graduation_strategy': 'SS_PERFORMANCE'}
-        cid = find(composio('INSTAGRAM_POST_IG_USER_MEDIA', args, ig), 'id')
+        note = ''
+        try:
+            cid = find(composio('INSTAGRAM_POST_IG_USER_MEDIA', args, ig), 'id')
+        except Exception as e:
+            if trial and 'trial' in str(e).lower():
+                note = 'Tu cuenta aun no cumple los requisitos de reels de prueba, asi que se publico como reel normal.'
+                trial = False
+                args.pop('trial_params', None)
+                args['share_to_feed'] = True
+                cid = find(composio('INSTAGRAM_POST_IG_USER_MEDIA', args, ig), 'id')
+            else:
+                raise
         if not cid:
             raise RuntimeError('Instagram no devolvio el id del contenedor')
         if dry:
@@ -115,7 +126,7 @@ def main():
             print('sin enlace', e)
         pub[key] = {'media_id': mid, 'link': link, 'at': datetime.datetime.utcnow().isoformat() + 'Z', 'trial': trial}
         json.dump(pub, open('published.json', 'w'), indent=1)
-        issue('Publicado: %s (%s %s)' % (item['title'], date, slot), '%s\n%s' % (('Reel de prueba (trial)' if trial else 'Reel normal'), link))
+        issue('Publicado: %s (%s %s)' % (item['title'], date, slot), '%s\n%s' % (('Reel de prueba (trial)' if trial else 'Reel normal') + ((' ' + note) if note else ''), link))
     except Exception as e:
         issue('Fallo la publicacion %s (%s)' % (date, slot), str(e)[:1500])
         sys.exit(1)
