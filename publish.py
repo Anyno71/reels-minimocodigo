@@ -1,10 +1,7 @@
 import os, sys, json, datetime, urllib.request, urllib.error
 
-API = 'https://backend.composio.dev/api/v3'
-KEY = os.environ.get('COMPOSIO_API_KEY', '').strip()
-if '=' in KEY:
-    KEY = KEY.split('=', 1)[1]
-KEY = KEY.strip().strip('"').strip("'")
+API = 'https://backend.composio.dev/api/v3.1'
+KEY = os.environ.get('COMPOSIO_API_KEY', '')
 GH = os.environ.get('GITHUB_TOKEN', '')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'Anyno71/reels-minimocodigo')
 OWNER, NAME = REPO.split('/')
@@ -24,7 +21,7 @@ def http(method, url, body=None, headers=None, timeout=60):
 
 
 def composio(slug, args, acct):
-    code, raw = http('POST', '%s/tools/execute/%s' % (API, slug), {'connected_account_id': acct, 'arguments': args}, {'x-api-key': KEY}, 300)
+    code, raw = http('POST', '%s/tools/execute/%s' % (API, slug), {'connected_account_id': acct, 'arguments': args, 'version': 'latest'}, {'x-api-key': KEY}, 300)
     try:
         j = json.loads(raw)
     except Exception:
