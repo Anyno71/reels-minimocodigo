@@ -37,6 +37,8 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -49,10 +51,3 @@ jobs:
           INPUT_DATE: ${{ github.event.inputs.date }}
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: python publish.py
-      - name: Guardar registro
-        if: always()
-        run: |
-          git config user.name "reels-bot"
-          git config user.email "reels-bot@users.noreply.github.com"
-          git add published.json
-          git diff --cached --quiet || (git commit -m "Registro de publicacion" && git pull --rebase && git push)

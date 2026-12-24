@@ -8,7 +8,6 @@ KEY = KEY.strip().strip('"').strip("'")
 GH = os.environ.get('GITHUB_TOKEN', '')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'Anyno71/reels-minimocodigo')
 OWNER, NAME = REPO.split('/')
-SLOTS = {'0 18 * * *': 'noon', '30 2 * * *': 'evening', '0 4 * * *': 'night'}
 
 
 def http(method, url, body=None, headers=None, timeout=60):
@@ -67,6 +66,35 @@ def issue(title, body):
              {'Authorization': 'Bearer ' + GH, 'Accept': 'application/vnd.github+json'})
 
 
+def gh_file(path):
+    """Lee la version mas reciente de un archivo de main (no la copia local, que puede estar vieja)."""
+    import base64
+    code, raw = http('GET', 'https://api.github.com/repos/%s/contents/%s?ref=main' % (REPO, path),
+                     headers={'Authorization': 'Bearer ' + GH, 'Accept': 'application/vnd.github+json', 'Cache-Control': 'no-cache'})
+    if code != 200:
+        raise RuntimeError('No pude leer %s (%s)' % (path, code))
+    j = json.loads(raw)
+    return json.loads(base64.b64decode(j['content'])), j['sha']
+
+
+def save_pub(change, msg):
+    """Aplica un cambio al registro en main. Si otra ejecucion lo cambio a la vez, relee y reintenta. change devuelve False para cancelar."""
+    import base64, time
+    for _ in range(6):
+        pub, sha = gh_file('published.json')
+        if change(pub) is False:
+            return False
+        code, raw = http('PUT', 'https://api.github.com/repos/%s/contents/published.json' % REPO,
+                         {'message': msg, 'branch': 'main', 'sha': sha, 'content': base64.b64encode(json.dumps(pub, indent=1).encode()).decode()},
+                         {'Authorization': 'Bearer ' + GH, 'Accept': 'application/vnd.github+json'})
+        if code in (200, 201):
+            return True
+        if code not in (409, 422):
+            raise RuntimeError('No pude guardar el registro (%s): %r' % (code, raw[:200]))
+        time.sleep(3)
+    raise RuntimeError('No pude guardar el registro despues de varios intentos')
+
+
 TARGETS = {'noon': (12, 0), 'evening': (20, 30), 'night': (22, 0)}
 
 
@@ -74,17 +102,20 @@ def pick_slot():
     """Elige el video que toca (hora El Salvador). Si todavia falta, espera al minuto exacto; si ya paso, lo publica de inmediato."""
     import time
     now = datetime.datetime.utcnow() - datetime.timedelta(hours=6)
-    queue = json.load(open('queue.json'))
-    pub = json.load(open('published.json'))
+    queue = gh_file('queue.json')[0]
+    pub = gh_file('published.json')[0]
     today = now.date().isoformat()
     cands = []
     for slot, (hh, mm) in TARGETS.items():
         target = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
         if ('%s_%s' % (today, slot)) in pub:
             continue
-        if not any(q['date'] == today and q['slot'] == slot for q in queue):
+        item = next((q for q in queue if q['date'] == today and q['slot'] == slot), None)
+        if not item:
             continue
         wait = (target - now).total_seconds()
+        if wait <= 0 and item.get('approved') is not True:
+            continue
         if -8 * 3600 <= wait <= 95 * 60:
             cands.append((wait, slot))
     if not cands:
@@ -106,8 +137,8 @@ def main():
         if not slot:
             print('Nada pendiente por publicar en este momento.')
             return
-    queue = json.load(open('queue.json'))
-    pub = json.load(open('published.json'))
+    queue = gh_file('queue.json')[0]
+    pub = gh_file('published.json')[0]
     item = next((q for q in queue if q['date'] == date and q['slot'] == slot), None)
     if not item:
         issue('No hay video en cola para %s (%s)' % (date, slot), 'Agrega el video a queue.json para que se publique.')
@@ -116,6 +147,10 @@ def main():
     if key in pub and not dry:
         print('Ya estaba publicado', key)
         return
+    if item.get('approved') is not True and not dry:
+        print('Sin aprobar, no se publica', key)
+        return
+    sent = False
     try:
         if not KEY:
             raise RuntimeError('Falta el secreto COMPOSIO_API_KEY en el repositorio')
@@ -153,17 +188,30 @@ def main():
         if dry:
             issue('Prueba correcta (sin publicar) %s %s' % (date, slot), 'Instagram acepto el video. Contenedor: %s' % cid)
             return
+
+        def claim(p):
+            if key in p:
+                return False
+            p[key] = {'estado': 'publicando', 'at': datetime.datetime.utcnow().isoformat() + 'Z'}
+        if not save_pub(claim, 'Reservar ' + key):
+            print('Otra ejecucion ya lo publico', key)
+            return
+        sent = True
         mid = find(composio('INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH', {'ig_user_id': 'me', 'creation_id': cid, 'max_wait_seconds': 240}, ig), 'id')
         link = ''
         try:
             link = find(composio('INSTAGRAM_GET_IG_MEDIA', {'ig_media_id': mid, 'fields': 'permalink'}, ig), 'permalink') or ''
         except Exception as e:
             print('sin enlace', e)
-        pub[key] = {'media_id': mid, 'link': link, 'at': datetime.datetime.utcnow().isoformat() + 'Z', 'trial': trial}
-        json.dump(pub, open('published.json', 'w'), indent=1)
+        rec = {'media_id': mid, 'link': link, 'at': datetime.datetime.utcnow().isoformat() + 'Z', 'trial': trial}
+        try:
+            save_pub(lambda p: p.update({key: rec}), 'Registro de publicacion ' + key)
+        except Exception as e:
+            print('publicado, pero sin completar el registro', e)
         issue('Publicado: %s (%s %s)' % (item['title'], date, slot), '%s\n%s' % (('Reel de prueba (trial)' if trial else 'Reel normal') + ((' ' + note) if note else ''), link))
     except Exception as e:
-        issue('Fallo la publicacion %s (%s)' % (date, slot), str(e)[:1500])
+        extra = '\n\nNo se reintenta solo, para no publicarlo dos veces: revisa en Instagram si salio.' if sent else ''
+        issue('Fallo la publicacion %s (%s)' % (date, slot), str(e)[:1500] + extra)
         sys.exit(1)
 
 
