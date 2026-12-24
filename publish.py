@@ -208,7 +208,7 @@ def main():
             save_pub(lambda p: p.update({key: rec}), 'Registro de publicacion ' + key)
         except Exception as e:
             print('publicado, pero sin completar el registro', e)
-        issue('Publicado: %s (%s %s)' % (item['title'], date, slot), '%s\n%s' % (('Reel de prueba (trial)' if trial else 'Reel normal') + ((' ' + note) if note else ''), link))
+        print('Publicado:', item['title'], date, slot, note, link)
     except Exception as e:
         extra = '\n\nNo se reintenta solo, para no publicarlo dos veces: revisa en Instagram si salio.' if sent else ''
         issue('Fallo la publicacion %s (%s)' % (date, slot), str(e)[:1500] + extra)
