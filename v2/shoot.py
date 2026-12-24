@@ -1,5 +1,5 @@
 import sys,json,base64,subprocess,time,os
-from multiprocessing import Process
+import multiprocessing; Process=multiprocessing.get_context('fork').Process
 from playwright.sync_api import sync_playwright
 name=sys.argv[1]; mode=sys.argv[2]; J=json.load(open(name+'.json')); FPS=30
 html='<body style="margin:0;background:#000"><canvas id=c width=720 height=1280></canvas><script>const TL=%s;</script><script>%s</script><script>%s</script>'%(json.dumps(J),open('lib.js').read(),open(name+'.js').read())
