@@ -22,5 +22,69 @@
   "title": "Internet bajo el mar",
   "trial": false,
   "caption": "🌊 ¿Sabías que casi todo internet entre continentes viaja por el fondo del mar?\n\nCables, centros de datos y barcos que a veces los cortan.\n\nSigue @minimocodigo para más datos de tecnología.\n\n#tecnologia #internet #datoscuriosos #programacion"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "evening",
+  "file": "videos/2026-12-24_suspenso_parte2.mp4",
+  "title": "La tienda de las 3 AM (Parte 2)",
+  "trial": false,
+  "caption": "🔍 PARTE 2: ¿Quién estaba detrás de esa línea de código?\n\nHistoria ficticia con lecciones reales: respaldo diario, claves nuevas y verificación en 2 pasos.\n\nMañana, otra historia 👀\n\nSigue @minimocodigo para no perdértela.\n\n#historia #suspenso #programacion #ciberseguridad #tecnologia"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "night",
+  "file": "videos/2026-12-24_personajes_wifi.mp4",
+  "title": "Beto y el wifi gratis",
+  "trial": false,
+  "caption": "📶 Beto se conectó a un wifi gratis y casi pierde su dinero (historia ficticia).\n\nEn redes públicas no entres al banco: usa tus datos móviles o una VPN.\n\nSigue @minimocodigo para más consejos de tecnología.\n\n#ciberseguridad #wifi #tecnologia #consejos"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "noon",
+  "file": "videos/2026-12-25_explicativo_microondas.mp4",
+  "title": "Tu microondas y tu wifi",
+  "trial": false,
+  "caption": "🔥 ¿Sabías que tu microondas puede dejar tu wifi sin señal?\n\nLa banda de 2.4 GHz comparte frecuencia con los hornos. Prueba la de 5 GHz.\n\nSigue @minimocodigo para más datos de tecnología.\n\n#tecnologia #wifi #datoscuriosos #internet"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "evening",
+  "file": "videos/2026-12-25_suspenso_sim1.mp4",
+  "title": "El número de Lucía (Parte 1)",
+  "trial": false,
+  "caption": "📵 PARTE 1: Lucía se quedó sin señal a las 11:11… y alguien más tenía su número.\n\nHistoria ficticia basada en estafas reales. Mañana, la parte 2 👀\n\nSigue @minimocodigo para no perdértela.\n\n#historia #suspenso #ciberseguridad #tecnologia"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "night",
+  "file": "videos/2026-12-25_personajes_enlace.mp4",
+  "title": "Beto y el premio falso",
+  "trial": false,
+  "caption": "🎁 «¡Ganaste un teléfono nuevo!» Beto casi cae (historia ficticia).\n\nSi te apuran, desconfía. Entra siempre a la página oficial, sin tocar el enlace.\n\nSigue @minimocodigo para más consejos.\n\n#ciberseguridad #estafas #tecnologia #consejos"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "noon",
+  "file": "videos/2026-12-26_explicativo_bug.mp4",
+  "title": "El primer bug de la historia",
+  "trial": false,
+  "caption": "🐛 ¿Sabías que el primer bug fue un insecto de verdad?\n\n1947, una computadora enorme y una polilla atrapada en un relevador.\n\nSigue @minimocodigo para más datos de tecnología.\n\n#tecnologia #programacion #historia #datoscuriosos"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "evening",
+  "file": "videos/2026-12-26_suspenso_sim2.mp4",
+  "title": "El número de Lucía (Parte 2)",
+  "trial": false,
+  "caption": "🔓 PARTE 2: Así le robaron el número a Lucía sin tocar su celular.\n\nHistoria ficticia. Protégete: PIN en tu chip, app de códigos y no publiques tus datos.\n\nMañana, otra historia 👀\n\nSigue @minimocodigo.\n\n#historia #suspenso #ciberseguridad #tecnologia"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "night",
+  "file": "videos/2026-12-26_personajes_update.mp4",
+  "title": "Beto y la actualización pendiente",
+  "trial": false,
+  "caption": "⚙️ «Luego la hago»… Beto pospuso su actualización por meses (historia ficticia).\n\nLas actualizaciones arreglan fallas de seguridad. Actívalas en automático.\n\nSigue @minimocodigo para más consejos.\n\n#ciberseguridad #tecnologia #consejos #celular"
  }
 ]
