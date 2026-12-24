@@ -44,28 +44,28 @@
  {
   "date": "2026-12-25",
   "slot": "noon",
-  "file": "videos/2026-12-25_explicativo_microondas.mp4",
-  "title": "Tu microondas y tu wifi",
+  "file": "videos/2026-12-25_v2_microondas.mp4",
+  "title": "Tu microondas contra tu wifi",
   "trial": false,
-  "caption": "Tu microondas puede dejar tu wifi sin señal porque comparten casi la misma frecuencia de 2.4 GHz. Mira por qué pasa y cómo evitarlo con la banda de 5 GHz. Sigue @minimocodigo para más datos de tecnología.\n\n#tecnologia #wifi #datoscuriosos #internet",
+  "caption": "¿Tu video se congela justo cuando calientas la cena? El microondas y el wifi usan casi la misma frecuencia. Mira por qué se estorban y cómo arreglarlo en un minuto. Sigue @minimocodigo.\n\n#wifi #tecnologia #datoscuriosos #internet #hogar",
   "approved": false
  },
  {
   "date": "2026-12-25",
   "slot": "evening",
-  "file": "videos/2026-12-25_suspenso_sim1.mp4",
-  "title": "El número de Lucía (Parte 1)",
+  "file": "videos/2026-12-25_v2_numero_robado.mp4",
+  "title": "El número robado (Parte 1)",
   "trial": false,
-  "caption": "Lucía se queda sin señal a las 11:11 de la noche y su banco envía un código que no le llega a ella. Alguien más tiene su número. Mañana, la parte 2. Sigue @minimocodigo para no perdértela.\n\n#historia #suspenso #ciberseguridad #tecnologia",
+  "caption": "A Lucía le robaron su número de teléfono sin tocar su celular, y en minutos entraron a sus cuentas. Todo empezó con una llamada rara esa misma tarde. Mañana, la parte 2. Sigue @minimocodigo.\n\n#suspenso #historia #ciberseguridad #celular #tecnologia",
   "approved": false
  },
  {
   "date": "2026-12-25",
   "slot": "night",
-  "file": "videos/2026-12-25_personajes_enlace.mp4",
-  "title": "Beto y el premio falso",
+  "file": "videos/2026-12-25_v2_beto_sorteo.mp4",
+  "title": "Beto y el sorteo falso",
   "trial": false,
-  "caption": "Beto recibe un mensaje que dice que ganó un teléfono nuevo y casi toca el enlace. Mira las señales de un mensaje falso y qué hacer para no caer. Sigue @minimocodigo para más consejos.\n\n#ciberseguridad #estafas #tecnologia #consejos",
+  "caption": "Beto ganó un celular en un sorteo donde nunca participó, y un dólar se convirtió en cuatrocientos. Aprende las tres cosas que debes revisar antes de tocar un enlace. Sigue @minimocodigo.\n\n#ciberseguridad #estafas #consejos #animacion #tecnologia",
   "approved": false
  },
  {
