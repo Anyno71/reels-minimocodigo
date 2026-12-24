@@ -1,9 +1,18 @@
 name: Publicar reels
 on:
   schedule:
-    - cron: '0 18 * * *'
-    - cron: '30 2 * * *'
-    - cron: '0 4 * * *'
+    - cron: '37 16 * * *'
+    - cron: '7 17 * * *'
+    - cron: '37 17 * * *'
+    - cron: '52 17 * * *'
+    - cron: '7 1 * * *'
+    - cron: '37 1 * * *'
+    - cron: '7 2 * * *'
+    - cron: '22 2 * * *'
+    - cron: '52 2 * * *'
+    - cron: '22 3 * * *'
+    - cron: '37 3 * * *'
+    - cron: '52 3 * * *'
   workflow_dispatch:
     inputs:
       slot:
@@ -25,6 +34,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

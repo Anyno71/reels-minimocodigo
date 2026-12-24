@@ -67,13 +67,45 @@ def issue(title, body):
              {'Authorization': 'Bearer ' + GH, 'Accept': 'application/vnd.github+json'})
 
 
+TARGETS = {'noon': (12, 0), 'evening': (20, 30), 'night': (22, 0)}
+
+
+def pick_slot():
+    """Elige el video que toca (hora El Salvador). Si todavia falta, espera al minuto exacto; si ya paso, lo publica de inmediato."""
+    import time
+    now = datetime.datetime.utcnow() - datetime.timedelta(hours=6)
+    queue = json.load(open('queue.json'))
+    pub = json.load(open('published.json'))
+    today = now.date().isoformat()
+    cands = []
+    for slot, (hh, mm) in TARGETS.items():
+        target = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if ('%s_%s' % (today, slot)) in pub:
+            continue
+        if not any(q['date'] == today and q['slot'] == slot for q in queue):
+            continue
+        wait = (target - now).total_seconds()
+        if -8 * 3600 <= wait <= 95 * 60:
+            cands.append((wait, slot))
+    if not cands:
+        return None, None
+    wait, slot = min(cands)
+    if wait > 0:
+        print('Esperando %d segundos hasta la hora exacta de %s' % (wait, slot))
+        time.sleep(wait)
+    return slot, today
+
+
 def main():
-    slot = os.environ.get('INPUT_SLOT') or SLOTS.get(os.environ.get('SCHEDULE', '').strip())
+    slot = os.environ.get('INPUT_SLOT')
     dry = os.environ.get('INPUT_DRY_RUN', 'false') == 'true'
-    if not slot:
-        issue('Falta el horario', 'No pude saber que horario corresponde a esta ejecucion.')
-        sys.exit(1)
-    date = os.environ.get('INPUT_DATE') or (datetime.datetime.utcnow() - datetime.timedelta(hours=6)).date().isoformat()
+    if slot:
+        date = os.environ.get('INPUT_DATE') or (datetime.datetime.utcnow() - datetime.timedelta(hours=6)).date().isoformat()
+    else:
+        slot, date = pick_slot()
+        if not slot:
+            print('Nada pendiente por publicar en este momento.')
+            return
     queue = json.load(open('queue.json'))
     pub = json.load(open('published.json'))
     item = next((q for q in queue if q['date'] == date and q['slot'] == slot), None)
