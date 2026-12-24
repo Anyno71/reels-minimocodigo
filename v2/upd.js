@@ -1,0 +1,16 @@
+const SC=[
+(t,p)=>{burst('#e8483f','#d43a35',t,360,700);cam(lerp(1.15,1,eo(p)),360,720,()=>{beto(360,820,1.1,{t,e:'smug'});const n=Math.floor(lerp(1,112,eo(seg(p,.1,.9))));for(let i=0;i<7;i++)at(130+(i%3)*230,390+Math.floor(i/3)*110,bk(seg(p,i*.06,i*.06+.12)),S(t*4+i)*.06,()=>{RO(-105,-42,210,84,16,'#fff',7);T('Actualizar',0,0,28,K,{w:900})});at(590,900,1,.08,()=>{RO(-95,-70,190,140,24,'#ffd84d',11);T('x'+n,0,4,70,K,{w:900})})})},
+phs('az','9:41',[['SISTEMA','Actualización lista',.1,'#2468e8'],['SISTEMA','Toca para instalar',.5,'#2468e8']]),
+who('am',0,{e:'smug',say:'Luego…',s:1.35,y:760,sq:.2}),
+seqs([.5,hero('te','cal',null,{tt:'ENERO',tx:'1',s:2.1})],[.5,hero('mo','cal',null,{tt:'ABRIL',tx:'¡3!',s:2.1})]),
+who('mo',0,{e:'ok',lk:.6,s:1.2,y:800,say:'¿Y eso para qué sirve?',sq:.35}),
+(t,p)=>{burst('#ffc23d','#ffb01f',t,360,700);at(360,660,1,0,()=>{RO(-240,-240,480,480,40,'#fff',14);for(let i=0;i<9;i++)at(-140+(i%3)*140,-140+Math.floor(i/3)*140,1,S(t*4+i)*.15,()=>{EO(0,0,54,54,'#ffd84d',8);E(-17,-10,7,9,K);E(17,-10,7,9,K);P(i%2?'M-22 14 Q0 40 22 14':'M-18 22 H18',null,K,7)})});al(seg(p,.3,.4),()=>{P('M140 440 L580 880 M580 440 L140 880',null,K,62);P('M140 440 L580 880 M580 440 L140 880',null,'#e8483f',40)})},
+(t,p)=>{burst('#5b63d6','#5159c9',t,360,700);cam(lerp(1,1.1,p),360,720,()=>{ico('cel',360,680,2.3,0,{t,sc:'#dfe7ff'});const k=bk(seg(p,.25,.4));EO(360,680,86*k,74*k,'#17120f',12);if(k>.5)for(let i=0;i<5;i++){const a=i*1.26;P(`M${360+C(a)*80} ${680+S(a)*70} l${C(a)*46} ${S(a)*40}`,null,K,8)}});plate('HOYO DE SEGURIDAD',360,1050,seg(p,.6,.74),'#fff','#e8483f')},
+(t,p)=>{burst('#37b8a8','#2ea797',t,360,700);ico('cel',360,700,2.2,0,{t,sc:'#dfe7ff'});at(360,700,bk(seg(p,.05,.2)),-.12,()=>{RO(-120,-46,240,92,20,'#ffcf9a',10);for(let i=0;i<4;i++)E(-20+i%2*40,-14+Math.floor(i/2)*28,5,5,'#b9794a');R(-44,-36,88,72,6,'rgba(255,255,255,.4)')});const k=seg(p,.4,.55);ico('bell',570,440,1.1*bk(k),0,{t,n:'!'});plate('¡YA ES PÚBLICO!',330,1050,seg(p,.6,.72))},
+(t,p)=>{cafe({b:7});X.fillStyle='rgba(14,10,40,.62)';X.fillRect(0,0,W,H);cam(lerp(1,1.2,p),360,720,()=>{villain(360,720,1.35,{t,gl:1,smile:p>.4})})},
+grid('ro','cel',12,{c:4,h:6,q:.45,l:'SIN ACTUALIZAR',o:{sc:'#2f3a5c'}}),
+seqs([.55,phs('mo','6:02',[['CORREO','Clave cambiada',.1],['JUEGO','Clave cambiada',.35],['CHAT','Clave cambiada',.6]])],[.45,who('ro',0,{e:'shock',s:1.35,y:760,sweat:1})]),
+who('gr',0,{e:'sad',tear:1,s:1.15,y:760,i:'clock',q:.2,ix:560,iy:470,is:1,io:{sp:14}}),
+(t,p)=>{X.fillStyle=lg(0,0,0,1280,'#232a6b','#4a3a8f');X.fillRect(0,0,W,H);for(let i=0;i<24;i++)E(rnd(i)*720,rnd(i+5)*600,3+2*S(t*3+i),3+2*S(t*3+i),'#fff');beto(250,820,1,{t,e:'happy'});O('#37b8a8','M-60 960 Q200 890 460 960 V1400 H-60 z');for(let i=0;i<3;i++)T('Z',400+i*54,640-i*70-((t*30)%30),50+i*18,'#fff',{w:900,st:K,lw:12});ico('upd',570,900,1.1*bk(seg(p,.3,.45)),0,{t});plate('100% ✓',570,1060,seg(p,.65,.78))},
+list('ve','ACTÍVALO HOY',[['cel','Ajustes',.05],['mag','Actualizaciones',.35],['upd','Automáticas ✓',.65]]),
+cta('ro','SEGUIR')];
