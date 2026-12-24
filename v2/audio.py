@@ -13,7 +13,7 @@ def words(txt,x):
     w=[len(a.strip('.,:¿?…'))+1.2 for a in ws]; T=sum(w); acc=0; out=[]
     for a,b in zip(ws,w): out.append([a,round(float(np.interp(acc/T,c,np.arange(len(c))*hop/SR)),3)]); acc+=b
     return out
-def build(name,lines,pads,sfx,start=.12,base=None):
+def build(name,lines,pads,sfx,start=.12,base=None,kit=0):
     cl=[load('work/%s_%02d.mp3'%(name,i)) for i in range(len(lines))]; t=0; sh=[]
     for i,x in enumerate(cl):
         d=len(x)/SR; lead=start if i==0 else .05; dur=lead+d+pads.get(i,.22); sh.append(dict(t0=round(t,3),dur=round(dur,3),lead=lead,sd=round(d,3),words=words(lines[i],x))); t+=dur
@@ -27,7 +27,7 @@ def build(name,lines,pads,sfx,start=.12,base=None):
         if L>0: m[a:a+L]+=y[:L]
     m+=reel2.s_music(total)[:n]*(1.0); m*=min(1,.95/np.abs(m).max())
     w=wave.open(name+'.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m*32767).astype('<i2').tobytes()); w.close()
-    json.dump(dict(total=total,shots=sh,base=base),open(name+'.json','w'),ensure_ascii=False); print(name,round(total,1),[s['dur'] for s in sh])
+    json.dump(dict(total=total,shots=sh,base=base,kit=kit),open(name+'.json','w'),ensure_ascii=False); print(name,round(total,1),[s['dur'] for s in sh])
 E1=["Alguien entró a esta tienda a las 3 de la mañana.","Y no rompió ninguna puerta.","Parte dos: la clave olvidada.","Marco había encontrado una línea de código escondida.","La leyó despacio. Era una puerta trasera.","La dejó un programador que trabajó ahí dos años atrás.","Se fue… pero nadie canceló su clave.","Y esa noche, alguien la usó.","Primero, apagó los pagos.","Después, intentó borrar sus huellas.","Pero Marco tenía algo que el intruso no sabía:","una copia de seguridad de la noche anterior.","Restauró la tienda, cambió todas las claves,","y en cuatro horas, volvió a vender.","Haz esto hoy: copia diaria, claves nuevas, y verificación en dos pasos.","¿Quién usó esa clave? Marco nunca lo supo.","Sigue a @minimocodigo. Mañana, otra historia."]
 E2=["Beto perdió todo su dinero… por un café.","Bueno, no por el café. Por el wifi gratis.","Se sentó, abrió su laptop y buscó la red.","Había dos: Café Luna, y Café Luna Gratis.","¿Cuál crees que eligió?","Pero esa red no era del café.","Era de este tipo, el de la mesa del fondo.","Beto entró a su banco y escribió su clave.","Y la clave voló directo a la otra laptop.","Diez minutos después, su celular vibró.","Saldo: cero.","Llamó al banco, bloqueó la cuenta y cambió sus claves.","La regla es simple: en un wifi público, nunca entres al banco.","Usa los datos de tu celular, y pregunta cuál es la red real.","Beto aprendió. Ahora, solo pide café.","Sigue a @minimocodigo, antes de tu próximo café."]
 ws=lambda n:[(i,'whoosh',0,.6) for i in range(1,n)]
@@ -38,4 +38,4 @@ if not ONLY or 'b' in ONLY: build('b',E2,{0:.3,4:.6,10:.7,15:1.2},[(0,'hit',0,.8
 import os
 for n in ONLY:
     if os.path.exists(n+'.cfg.json'):
-        c=json.load(open(n+'.cfg.json')); build(n,c['lines'],{int(k):v for k,v in c['pads'].items()},[tuple(x) for x in c['sfx']]+ws(len(c['lines'])),base=c['base'])
+        c=json.load(open(n+'.cfg.json')); build(n,c['lines'],{int(k):v for k,v in c['pads'].items()},[tuple(x) for x in c['sfx']]+ws(len(c['lines'])),base=c['base'],kit=c.get('kit',0))

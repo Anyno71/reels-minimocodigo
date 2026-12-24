@@ -2,7 +2,7 @@ import sys,json,base64,subprocess,time,os
 import multiprocessing; Process=multiprocessing.get_context('fork').Process
 from playwright.sync_api import sync_playwright
 name=sys.argv[1]; mode=sys.argv[2]; J=json.load(open(name+'.json')); FPS=30; BASE=J.get('base')
-html='<body style="margin:0;background:#000"><canvas id=c width=720 height=1280></canvas><script>const TL=%s;</script><script>%s</script><script>%s</script>'%(json.dumps(J),open('lib.js').read(),''.join(open(f).read()+'\n' for f in ([BASE+'.js',name+'.js',BASE+'_end.js'] if BASE else [name+'.js'])))
+html='<body style="margin:0;background:#000"><canvas id=c width=720 height=1280></canvas><script>const TL=%s;</script><script>%s</script><script>%s</script>'%(json.dumps(J),open('lib.js').read(),''.join(open(f).read()+'\n' for f in ([BASE+'.js']+(['kit_'+BASE+'.js','kit.js'] if J.get('kit') else [])+[name+'.js',BASE+'_end.js'] if BASE else [name+'.js'])))
 def page(p):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); g=b.new_page(viewport=dict(width=720,height=1280))
     g.on('console',lambda m:print('JS',m.text)); g.on('pageerror',lambda e:print('ERR',e)); g.set_content(html)
