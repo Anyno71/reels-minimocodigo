@@ -1,0 +1,33 @@
+name: Renderizar videos nuevos
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'nombre corto del guion (e, b)'
+        required: true
+      out:
+        description: 'archivo final en videos/'
+        required: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          NAME: ${{ github.event.inputs.name }}
+          OUT: ${{ github.event.inputs.out }}
+        run: |
+          set -e
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-dejavu-core
+          mkdir -p ~/.fonts && curl -fsSL -o ~/.fonts/Montserrat.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf' && fc-cache -f && fc-list | grep Montserrat
+          pip install -q numpy pillow playwright
+          cp v2/* . && python audio.py && python shoot.py "$NAME" full
+          mkdir -p /tmp/o && cp "$NAME.mp4" /tmp/o/v.mp4 && git clean -fdq && cp /tmp/o/v.mp4 "videos/$OUT"
+          git config user.name reels-bot && git config user.email reels-bot@users.noreply.github.com
+          git add "videos/$OUT" && git commit -qm "Video $OUT"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done

@@ -26,19 +26,19 @@
  {
   "date": "2026-12-24",
   "slot": "evening",
-  "file": "videos/2026-12-24_suspenso_parte2.mp4",
-  "title": "La tienda de las 3 AM (Parte 2)",
+  "file": "videos/2026-12-24_v2_clave_olvidada.mp4",
+  "title": "La clave olvidada (Parte 2)",
   "trial": false,
-  "caption": "Parte 2: la línea de código escondida tenía una clave de un ex programador que seguía activa. Mira cómo se recuperó la tienda y qué hacer para protegerla. Mañana, otra historia. Sigue @minimocodigo.\n\n#historia #suspenso #programacion #ciberseguridad #tecnologia",
+  "caption": "Alguien entró a esta tienda a las 3 de la mañana sin romper la puerta: usó una clave que nadie canceló. Mira cómo Marco la recuperó y qué revisar hoy en tu negocio. Sigue @minimocodigo.\n\n#historia #suspenso #ciberseguridad #programacion #tecnologia",
   "approved": false
  },
  {
   "date": "2026-12-24",
   "slot": "night",
-  "file": "videos/2026-12-24_personajes_wifi.mp4",
+  "file": "videos/2026-12-24_v2_beto_wifi.mp4",
   "title": "Beto y el wifi gratis",
   "trial": false,
-  "caption": "Beto se conectó a un wifi gratis en un café y alguien robó su clave. Aprende por qué no debes entrar al banco en redes públicas y qué usar en su lugar. Sigue @minimocodigo para más consejos.\n\n#ciberseguridad #wifi #tecnologia #consejos",
+  "caption": "Beto se conectó al wifi gratis de un café y terminó con la cuenta en cero. Mira cómo funciona una red falsa y qué hacer para que no te pase. Sigue @minimocodigo.\n\n#wifi #ciberseguridad #tecnologia #consejos #animacion",
   "approved": false
  },
  {
