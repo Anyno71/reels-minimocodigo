@@ -101,14 +101,14 @@ def main():
         ig = account('instagram')
         trial = bool(item.get('trial'))
         args = {'ig_user_id': 'me', 'video_url': url, 'media_type': 'REELS', 'caption': item['caption'],
-                'share_to_feed': not trial, 'is_ai_generated': True}
+                'share_to_feed': not trial}
         if trial:
             args['trial_params'] = {'graduation_strategy': 'SS_PERFORMANCE'}
         note = ''
         try:
             cid = find(composio('INSTAGRAM_POST_IG_USER_MEDIA', args, ig), 'id')
         except Exception as e:
-            if trial and 'trial' in str(e).lower():
+            if trial:
                 note = 'Tu cuenta aun no cumple los requisitos de reels de prueba, asi que se publico como reel normal.'
                 trial = False
                 args.pop('trial_params', None)
